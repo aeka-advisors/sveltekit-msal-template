@@ -41,6 +41,7 @@ Before running this application, you need:
 ### 3. API Permissions (Optional)
 
 If you want to access additional Microsoft Graph APIs:
+
 1. Go to **API permissions**
 2. Click **Add a permission**
 3. Select **Microsoft Graph** → **Delegated permissions**
@@ -57,6 +58,7 @@ npm install
 ### 2. Configure Environment Variables
 
 1. Copy the example environment file:
+
 ```bash
 cp .env.example .env
 ```
@@ -130,55 +132,62 @@ src/
 ### Authentication API
 
 #### `POST /api/auth/validate`
+
 Validates MSAL access tokens using Microsoft Graph API validation.
 
 **Headers:**
+
 ```
 Authorization: Bearer <your-msal-access-token>
 Content-Type: application/json
 ```
 
 **Response (Success):**
+
 ```json
 {
-  "valid": true,
-  "message": "Token is valid",
-  "userInfo": {
-    "id": "user-id",
-    "displayName": "User Name",
-    "mail": "user@example.com"
-  },
-  "validatedBy": "microsoft-graph"
+	"valid": true,
+	"message": "Token is valid",
+	"userInfo": {
+		"id": "user-id",
+		"displayName": "User Name",
+		"mail": "user@example.com"
+	},
+	"validatedBy": "microsoft-graph"
 }
 ```
 
 **Response (Error):**
+
 ```json
 {
-  "valid": false,
-  "error": "Token validation failed",
-  "details": {
-    "graphError": "Error message"
-  }
+	"valid": false,
+	"error": "Token validation failed",
+	"details": {
+		"graphError": "Error message"
+	}
 }
 ```
 
 #### `GET /api/auth/validate`
+
 Quick authentication check.
 
 **Headers:**
+
 ```
 Authorization: Bearer <your-msal-access-token>
 ```
 
 **Response:**
+
 ```json
 {
-  "authenticated": true,
-  "user": {
-    "id": "user-id",
-    "displayName": "User Name"
-  }
+	"authenticated": true,
+	"user": {
+		"id": "user-id",
+		"displayName": "User Name"
+	}
 }
 ```
 
@@ -187,15 +196,19 @@ Authorization: Bearer <your-msal-access-token>
 All protected endpoints require a valid MSAL token in the Authorization header.
 
 #### `GET /api/protected/data`
+
 Returns confidential data for authenticated users.
 
 #### `POST /api/protected/data`
+
 Processes data submission from authenticated users.
 
 #### `GET /api/protected/user`
+
 Returns detailed user profile information.
 
 #### `PUT /api/protected/user`
+
 Updates user profile information.
 
 ## Token Validation Process
@@ -215,12 +228,14 @@ The application implements a dual validation approach:
 ### Frontend Token Handling
 
 The `ApiClient` class automatically:
+
 - Retrieves tokens from MSAL cache
 - Includes tokens in API request headers
 - Handles token refresh when needed
 - Provides error handling for authentication failures
 
 **Example Usage:**
+
 ```typescript
 import { apiClient } from '$lib/auth/api-client';
 
@@ -285,7 +300,8 @@ const profile = await apiClient.getUserProfile();
 ## License
 
 MIT
-```
+
+````
 
 ## Developing
 
@@ -296,7 +312,7 @@ npm run dev
 
 # or start the server and open the app in a new browser tab
 npm run dev -- --open
-```
+````
 
 ## Building
 

@@ -12,10 +12,10 @@
 
 <div class="space-y-8">
 	<div class="text-center">
-		<h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+		<h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
 			MSAL Authentication Demo
 		</h1>
-		<p class="mt-6 text-lg leading-8 text-gray-600">
+		<p class="mt-6 text-lg leading-8 text-muted-foreground">
 			A simple demonstration of Microsoft Authentication Library (MSAL) integration with SvelteKit
 		</p>
 	</div>
@@ -23,10 +23,8 @@
 	{#if $isLoading}
 		<div class="flex justify-center">
 			<div class="flex items-center gap-2">
-				<div
-					class="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600"
-				></div>
-				<span class="text-lg text-gray-600">Initializing authentication...</span>
+				<div class="h-8 w-8 animate-spin rounded-full border-4 border-muted border-t-primary"></div>
+				<span class="text-lg text-muted-foreground">Initializing authentication...</span>
 			</div>
 		</div>
 	{:else if $isAuthenticated}

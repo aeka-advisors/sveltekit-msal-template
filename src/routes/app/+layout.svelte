@@ -23,10 +23,8 @@
 {#if $isLoading}
 	<div class="flex min-h-[60vh] items-center justify-center">
 		<div class="flex items-center gap-3">
-			<div
-				class="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600"
-			></div>
-			<span class="text-lg text-gray-600">Loading...</span>
+			<div class="h-8 w-8 animate-spin rounded-full border-4 border-muted border-t-primary"></div>
+			<span class="text-lg text-muted-foreground">Loading...</span>
 		</div>
 	</div>
 {:else if $isAuthenticated}
@@ -34,8 +32,8 @@
 {:else}
 	<div class="flex min-h-[60vh] items-center justify-center">
 		<div class="text-center">
-			<h2 class="mb-4 text-2xl font-bold text-gray-900">Authentication Required</h2>
-			<p class="text-gray-600">Redirecting to login...</p>
+			<h2 class="mb-4 text-2xl font-bold text-foreground">Authentication Required</h2>
+			<p class="text-muted-foreground">Redirecting to login...</p>
 		</div>
 	</div>
 {/if}
