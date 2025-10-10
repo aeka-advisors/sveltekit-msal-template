@@ -104,10 +104,10 @@
 		{#if error}
 			<Card>
 				<CardHeader>
-					<CardTitle class="text-red-600">Error</CardTitle>
+					<CardTitle class="text-destructive">Error</CardTitle>
 				</CardHeader>
 				<CardContent>
-					<p class="text-red-600">{error}</p>
+					<p class="text-destructive">{error}</p>
 				</CardContent>
 			</Card>
 		{/if}
@@ -121,7 +121,8 @@
 					</Badge>
 				</CardHeader>
 				<CardContent>
-					<pre class="overflow-auto rounded bg-gray-100 p-4 text-sm">{JSON.stringify(
+					<pre
+						class="overflow-auto rounded bg-muted p-4 text-sm text-muted-foreground">{JSON.stringify(
 							tokenValidation,
 							null,
 							2
@@ -145,16 +146,21 @@
 						{#if protectedData.protectedData}
 							<div>
 								<h4 class="font-medium">Secret Value:</h4>
-								<p class="rounded bg-yellow-50 p-2">{protectedData.protectedData.secretValue}</p>
+								<p class="rounded bg-secondary p-2 text-secondary-foreground">
+									{protectedData.protectedData.secretValue}
+								</p>
 							</div>
 							<div>
 								<h4 class="font-medium">Personalized Data:</h4>
-								<p class="rounded bg-blue-50 p-2">{protectedData.protectedData.userSpecificData}</p>
+								<p class="rounded bg-accent p-2 text-accent-foreground">
+									{protectedData.protectedData.userSpecificData}
+								</p>
 							</div>
 						{/if}
 						<details>
 							<summary class="cursor-pointer font-medium">Full Response</summary>
-							<pre class="mt-2 overflow-auto rounded bg-gray-100 p-4 text-sm">{JSON.stringify(
+							<pre
+								class="mt-2 overflow-auto rounded bg-muted p-4 text-sm text-muted-foreground">{JSON.stringify(
 									protectedData,
 									null,
 									2
@@ -174,7 +180,7 @@
 				<CardContent>
 					<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 						<div>
-							<h4 class="font-medium text-gray-600">Basic Info</h4>
+							<h4 class="font-medium text-muted-foreground">Basic Info</h4>
 							<div class="mt-2 space-y-2">
 								<p><strong>Name:</strong> {userProfile.userProfile?.displayName || 'N/A'}</p>
 								<p><strong>Email:</strong> {userProfile.userProfile?.email || 'N/A'}</p>
@@ -182,7 +188,7 @@
 							</div>
 						</div>
 						<div>
-							<h4 class="font-medium text-gray-600">Work Info</h4>
+							<h4 class="font-medium text-muted-foreground">Work Info</h4>
 							<div class="mt-2 space-y-2">
 								<p><strong>Job Title:</strong> {userProfile.userProfile?.jobTitle || 'N/A'}</p>
 								<p><strong>Department:</strong> {userProfile.userProfile?.department || 'N/A'}</p>
@@ -192,7 +198,8 @@
 					</div>
 					<details class="mt-4">
 						<summary class="cursor-pointer font-medium">Full Profile Response</summary>
-						<pre class="mt-2 overflow-auto rounded bg-gray-100 p-4 text-sm">{JSON.stringify(
+						<pre
+							class="mt-2 overflow-auto rounded bg-muted p-4 text-sm text-muted-foreground">{JSON.stringify(
 								userProfile,
 								null,
 								2
